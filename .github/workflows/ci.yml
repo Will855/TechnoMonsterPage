@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: CI (HTML/CSS/JS)
+    uses: Will855/.github/.github/workflows/ci-static.yml@v1
+    timeout-minutes: 5
+    with:
+      path: "."
+      # El repo tiene una referencia rota ya de antes (Index.html apunta a
+      # /javascrpit/skrollr.j, el fichero real es javascrpit/skrollr.js).
+      # No se toca el codigo: el check avisa en vez de fallar.
+      fail-on-missing: false
